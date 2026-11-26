@@ -1,4 +1,4 @@
-// wha-nav.js v1.8
+// wha-nav.js v1.10
 (function () {
   'use strict';
 
@@ -129,6 +129,7 @@
     .wha-ftr-bot a { color: rgba(255,255,255,.86); text-decoration: underline; text-underline-offset: 2px; }
     .wha-ftr-aviso { margin-top: 20px; padding-top: 18px; font-size: .74rem; color: rgba(255,255,255,.45); line-height: 1.6; }
     .wha-ftr-aviso p { margin: 0; }
+    .wha-ftr-aviso p + p { margin-top: .7em; }
     .wha-ftr-aviso-title { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .68rem; margin-bottom: 6px; color: rgba(255,255,255,.55); }
     .wha-ftr-aval-drop { position: relative; }
     .wha-ftr-aval-btn { background: none; border: none; cursor: pointer; color: rgba(255,255,255,.85); font-size: .9rem; font-family: var(--wha-nav-font); padding: 0; display: flex; align-items: center; gap: 5px; line-height: 1.4; }
@@ -242,24 +243,7 @@
             <nav class="wha-nav" aria-label="Navegación principal">
               <a href="https://directorio.worldholisticalliance.org/">Directorio</a>
               <a href="https://formaciones.worldholisticalliance.org/">Formaciones</a>
-
-              <div class="wha-drop">
-                <button class="wha-drop-btn">Sé parte de WHA ${I.chev(13)}</button>
-                <div class="wha-drop-menu">
-                  <div class="wha-drop-inner">
-                    <a href="https://worldholisticalliance.com/avalwha/" target="_blank" rel="noopener noreferrer">
-                      ${I.shield(15)} Aval Terapeuta WHA
-                    </a>
-                    <a href="https://wa.me/5491124014443?text=Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Aval%20Maestro%2FCentro%20Hol%C3%ADstico%20WHA" target="_blank" rel="noopener noreferrer">
-                      ${I.users(15)} Aval Maestro / Centro Holístico <span class="wha-badge">BETA</span>
-                    </a>
-                    <a href="https://worldholisticalliance.com/terapeutaintegralwhat200/" target="_blank" rel="noopener noreferrer">
-                      ${I.award(15)} Certificación T200
-                    </a>
-                  </div>
-                </div>
-              </div>
-
+              <a href="https://worldholisticalliance.org/avalwha/">Sé parte de WHA</a>
               <a href="https://worldholisticalliance.org/etica">Ética</a>
 
               <div class="wha-drop">
@@ -271,6 +255,9 @@
                     </a>
                     <a href="https://directorio.worldholisticalliance.org/acceso">
                       ${I.pencil(15)} Acceso formadores
+                    </a>
+                    <a href="https://directorio.worldholisticalliance.org/acceso-alumno">
+                      ${I.award(15)} Certificado alumno
                     </a>
                   </div>
                 </div>
@@ -306,16 +293,7 @@
           <div class="wha-mnav" data-wha-mnav>
             <a href="https://directorio.worldholisticalliance.org/">Directorio</a>
             <a href="https://formaciones.worldholisticalliance.org/">Formaciones</a>
-
-            <div class="wha-mtoggle" data-wha-mtoggle="separte">
-              Sé parte de WHA ${I.chev(13)}
-            </div>
-            <div class="wha-msection" data-wha-msection="separte">
-              <a class="wha-msub" href="https://worldholisticalliance.com/avalwha/" target="_blank" rel="noopener noreferrer">Aval Terapeuta WHA</a>
-              <a class="wha-msub" href="https://wa.me/5491124014443?text=Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Aval%20Maestro%2FCentro%20Hol%C3%ADstico%20WHA" target="_blank" rel="noopener noreferrer">Aval Maestro / Centro <span class="wha-badge wha-badge--light">BETA</span></a>
-              <a class="wha-msub" href="https://worldholisticalliance.com/terapeutaintegralwhat200/" target="_blank" rel="noopener noreferrer">Certificación T200</a>
-            </div>
-
+            <a href="https://worldholisticalliance.org/avalwha/">Sé parte de WHA</a>
             <a href="https://worldholisticalliance.org/etica">Ética</a>
 
             <div class="wha-mtoggle" data-wha-mtoggle="acceso">
@@ -324,6 +302,7 @@
             <div class="wha-msection" data-wha-msection="acceso">
               <a class="wha-msub" href="https://consumer.hotmart.com" target="_blank" rel="noopener noreferrer">Acceso alumnos</a>
               <a class="wha-msub" href="https://directorio.worldholisticalliance.org/acceso">Acceso formadores</a>
+              <a class="wha-msub" href="https://directorio.worldholisticalliance.org/acceso-alumno">Certificado alumno</a>
             </div>
           </div>
         </header>
@@ -420,9 +399,11 @@
               <div>
                 <h5>Directorio</h5>
                 <ul>
+                  <li><a href="https://worldholisticalliance.org/avalwha/">Aparecer en el directorio</a></li>
                   <li><a href="https://worldholisticalliance.org/etica">Código de Ética</a></li>
                   <li><a href="https://directorio.worldholisticalliance.org/">Buscar perfiles</a></li>
                   <li><a href="https://directorio.worldholisticalliance.org/#como-leer">Cómo leer los perfiles</a></li>
+                  <li><a href="https://directorio.worldholisticalliance.org/acceso-alumno">Certificado de alumno</a></li>
                 </ul>
               </div>
               <div>
@@ -432,16 +413,8 @@
                   <li><a href="https://formaciones.worldholisticalliance.org">Formaciones</a></li>
                   <li><a href="https://worldholisticalliance.org/blog-2">Blog</a></li>
                   <li><a href="https://directorio.worldholisticalliance.org/acceso">Acceso formadores</a></li>
-                  <li>
-                    <div class="wha-ftr-aval-drop">
-                      <button class="wha-ftr-aval-btn" data-wha-ftr-aval>Aval WHA ▾</button>
-                      <div class="wha-ftr-aval-panel" data-wha-ftr-aval-panel>
-                        <a href="https://worldholisticalliance.com/avalwha/" target="_blank" rel="noopener noreferrer" class="wha-ftr-aval-opt">Aval Terapeuta WHA</a>
-                        <a href="https://wa.me/5491124014443?text=Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Aval%20Maestro%2FCentro%20Hol%C3%ADstico%20WHA" target="_blank" rel="noopener noreferrer" class="wha-ftr-aval-opt">Aval Maestro / Centro Holístico</a>
-                      </div>
-                    </div>
-                  </li>
-                  <li><a href="https://worldholisticalliance.com/terapeutaintegralwhat200/" target="_blank" rel="noopener noreferrer">Ser Terapeuta Integral WHA</a></li>
+                  <li><a href="https://wa.me/5491124014443?text=Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Aval%20Maestro%2FCentro%20Hol%C3%ADstico%20WHA" target="_blank" rel="noopener noreferrer">Certificar a mis alumnos</a></li>
+                  <li><a href="https://worldholisticalliance.org/terapeutaintegralwhat200/" target="_blank" rel="noopener noreferrer">Ser Terapeuta Integral WHA</a></li>
                   <li><a href="https://wa.me/5491124014443?text=Hola!%20Necesito%20entrar%20en%20contacto." target="_blank" rel="noopener noreferrer">Contacto WhatsApp</a></li>
                 </ul>
               </div>
@@ -463,6 +436,9 @@
             <div class="wha-ftr-aviso">
               <p class="wha-ftr-aviso-title">Aviso legal</p>
               <p>Las Terapias Holísticas colaboran con los tratamientos médicos, pero no lo reemplazan. Si padece alguna dolencia, consulte a un profesional de la salud matriculado. No abandone ninguna clase de tratamiento médico o medicaciones que le hayan sido recetadas, sin la previa aprobación de su médico. Siempre consulte a su médico antes de iniciar una terapia alternativa. WHA (WorldHolisticAlliance.org) no asume ninguna responsabilidad sobre el uso que usted haga con la información que este sitio replica y sus posibles efectos en su salud o la de sus pacientes.</p>
+              <p>Esta página no está afiliada, patrocinada ni respaldada por Meta Platforms, Inc. El procesamiento del pago lo realiza Hotmart, ajeno a World Holistic Alliance.</p>
+              <p>Los resultados descritos en testimonios y casos compartidos en este sitio son experiencias individuales y no constituyen una promesa de resultado. Completar una formación o certificación de World Holistic Alliance no garantiza ingresos, consultantes ni ninguna salida profesional específica.</p>
+              <p>Los certificados emitidos por World Holistic Alliance son otorgados por WHA como entidad privada internacional. No constituyen un título académico oficial ni una habilitación sanitaria expedida por autoridad estatal. Las terapias holísticas no sustituyen el diagnóstico ni el tratamiento médico.</p>
             </div>
 
           </div>
