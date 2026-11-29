@@ -2,10 +2,9 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext.jsx';
 import {
-  Search, Shield, Book, Award, Users, Cert, Star,
-  Sparkle, Layers, Check, ChevRight, Quote,
+  Search, Shield, Book, Cert, Star,
+  Sparkle, Layers, ChevRight, Quote,
 } from '../components/icons/index.jsx';
-import AvalDropdown from '../components/AvalDropdown.jsx';
 import '../styles/home.css';
 
 /* Placeholder para imágenes aún no disponibles */
@@ -31,8 +30,8 @@ function Hero({ t }) {
           <h1>{t('hero.title')}</h1>
           <p className="lead">{t('hero.lead')}</p>
           <div className="ctas">
-            <a href={t('link.directorio')} target="_blank" rel="noopener noreferrer" className="btn btn-on-hero"><Search size={17} /> {t('hero.cta.primary')}</a>
-            <AvalDropdown t={t} />
+            <a href={t('link.aval')} target="_blank" rel="noopener noreferrer" className="btn btn-hero-aval"><Shield size={17} /> {t('hero.cta.primary')}</a>
+            <a href={t('link.directorio')} target="_blank" rel="noopener noreferrer" className="btn btn-hero-ghost"><Search size={17} /> {t('hero.cta.secondary')}</a>
           </div>
           <div className="microtrust"><Shield size={18} /> {t('hero.trust')}</div>
         </div>
@@ -57,9 +56,8 @@ function About({ t }) {
 function Paths({ t }) {
   const cards = [
     { k: 'aprender', Icon: Book,   color: 'var(--wha-info)',    urlKey: 'link.formaciones' },
-    { k: 'validar',  Icon: Shield, color: 'var(--wha-success)', urlKey: 'link.aval'        },
-    { k: 'maestro',  Icon: Users,  color: 'var(--wha-gold)',    urlKey: 'link.maestro.wa', beta: true },
-    { k: 't200',     Icon: Award,  color: 'var(--done-fg)',     urlKey: 'link.t200'        },
+    { k: 'aparecer', Icon: Shield, color: 'var(--wha-success)', urlKey: 'link.aval'        },
+    { k: 'buscar',   Icon: Search, color: 'var(--wha-gold)',    urlKey: 'link.directorio'  },
   ];
   return (
     <section className="home-section" id="formaciones">
@@ -70,9 +68,8 @@ function Paths({ t }) {
           <p>{t('paths.lead')}</p>
         </div>
         <div className="paths">
-          {cards.map(({ k, Icon, color, urlKey, beta }) => (
+          {cards.map(({ k, Icon, color, urlKey }) => (
             <a key={k} href={t(urlKey)} target="_blank" rel="noopener noreferrer" className="path" style={{ '--path-accent': color }}>
-              {beta && <span className="beta-tag">{t('paths.maestro.beta')}</span>}
               <div className="path-ic" style={{ color }}><Icon size={28} /></div>
               <div className="want">{t(`paths.${k}.want`)}</div>
               <h3>{t(`paths.${k}.title`)}</h3>
@@ -123,13 +120,15 @@ function Directory({ t }) {
         <div className="sec-head">
           <div className="eyebrow">{t('dir.eyebrow')}</div>
           <h2>{t('dir.title')}</h2>
-          <p>{t('dir.lead')}</p>
+          <p>{t('dir.lead.1')}</p>
+          <p>{t('dir.lead.2')}</p>
         </div>
         <div className="mini-grid">
           {SAMPLE_PROFILES.map((p, i) => <SampleCard key={i} p={p} t={t} />)}
         </div>
         <div className="sec-cta">
           <a href={t('link.directorio')} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Search size={17} /> {t('dir.cta')}</a>
+          <a href={t('link.aval')} target="_blank" rel="noopener noreferrer" className="sec-cta-sub">{t('dir.cta.aparecer')}</a>
         </div>
       </div>
     </section>
@@ -166,78 +165,6 @@ function Aval({ t }) {
           <a href={t('link.aval')} target="_blank" rel="noopener noreferrer" className="btn btn-primary full"><Shield size={17} /> {t('aval.cta')}</a>
           <div className="offer-seal"><Shield size={15} /> {t('dir.badge.aval')}</div>
         </aside>
-      </div>
-    </section>
-  );
-}
-
-/* ── Certificación T200 ────────────────────────────────── */
-function T200({ t }) {
-  const feats = ['t200.f1', 't200.f2', 't200.f3', 't200.f4'];
-  return (
-    <section className="home-section" id="t200">
-      <div className="shell offer">
-        <div className="offer-copy">
-          <div className="eyebrow">{t('t200.eyebrow')}</div>
-          <h2>{t('t200.title')}</h2>
-          <p className="offer-lead">
-            Un programa de 12 meses con 12 formaciones completas que te forma, te certifica y
-            te posiciona como terapeuta integral. Al finalizar recibes el certificado oficial{' '}
-            <b>Terapeuta Integral WHA – Nivel T200</b>.
-          </p>
-          <ul className="feat-list">
-            {feats.map(f => (
-              <li key={f}>
-                <span className="feat-check"><Check size={14} strokeWidth={2.4} /></span>
-                {t(f)}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <aside className="offer-card gold">
-          <span className="beta-solid t200-beca">{t('t200.beca')}</span>
-          <div className="cert-badge">
-            <div className="cert-label">{t('t200.cert.label')}</div>
-            <div className="cert-name"><Award size={20} /> {t('t200.cert.name')}</div>
-            <div className="cert-level">{t('t200.cert.level')}</div>
-          </div>
-          <div className="price-label">{t('t200.price.label')}</div>
-          <div className="price"><b>{t('t200.price.value')}</b><span>{t('t200.price.per')}</span></div>
-          <div className="price-note">{t('t200.price.note')}</div>
-          <a href={t('link.t200')} target="_blank" rel="noopener noreferrer" className="btn btn-primary full"><Award size={17} /> {t('t200.cta')}</a>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-/* ── Aval Maestro / Centro ─────────────────────────────── */
-function Maestro({ t }) {
-  return (
-    <section className="home-section sec-alt" id="maestro">
-      <div className="shell">
-        <div className="maestro-band">
-          <div className="maestro-body">
-            <div className="maestro-head">
-              <div className="eyebrow">{t('maestro.eyebrow')}</div>
-            </div>
-            <h2>{t('maestro.title')}</h2>
-            <p>{t('maestro.lead')}</p>
-            <div className="maestro-cta">
-              <span className="maestro-note">{t('maestro.note')}</span>
-            </div>
-          </div>
-          <div className="maestro-visual">
-            <aside className="offer-card maestro-price">
-              <span className="beta-solid">{t('maestro.badge')}</span>
-              <div className="price-label">{t('maestro.price.label')}</div>
-              <div className="price-old">{t('maestro.price.old')}</div>
-              <div className="price"><b>{t('maestro.price.value')}</b><span>{t('maestro.price.per')}</span></div>
-              <div className="price-note">{t('maestro.price.note')}</div>
-              <a href={t('link.maestro.wa')} target="_blank" rel="noopener noreferrer" className="btn btn-primary full"><Cert size={17} /> {t('maestro.cta')}</a>
-            </aside>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -319,9 +246,7 @@ export default function Home() {
       <Paths t={t} />
       <Directory t={t} />
       <Aval t={t} />
-      <Maestro t={t} />
-      <T200 t={t} />
-      <Testimonials t={t} />
+      {/* <Testimonials t={t} /> — oculto hasta tener 3 testimonios nuevos de miembros del directorio */}
       <Formaciones t={t} />
     </>
   );
