@@ -1,4 +1,4 @@
-// wha-nav.js v1.10
+// wha-nav.js v1.11
 (function () {
   'use strict';
 
@@ -412,6 +412,7 @@
                   <li><a href="https://worldholisticalliance.org/">Quiénes somos</a></li>
                   <li><a href="https://formaciones.worldholisticalliance.org">Formaciones</a></li>
                   <li><a href="https://worldholisticalliance.org/blog-2">Blog</a></li>
+                  <li><a href="https://worldholisticalliance.org/embajadores/">Afiliados</a></li>
                   <li><a href="https://directorio.worldholisticalliance.org/acceso">Acceso formadores</a></li>
                   <li><a href="https://wa.me/5491124014443?text=Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Aval%20Maestro%2FCentro%20Hol%C3%ADstico%20WHA" target="_blank" rel="noopener noreferrer">Certificar a mis alumnos</a></li>
                   <li><a href="https://worldholisticalliance.org/terapeutaintegralwhat200/" target="_blank" rel="noopener noreferrer">Ser Terapeuta Integral WHA</a></li>
