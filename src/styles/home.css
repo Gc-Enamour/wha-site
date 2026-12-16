@@ -16,7 +16,10 @@
   position: relative;
 }
 .hero-content { max-width: 660px; }
-.hero .eyebrow { color: rgba(255,255,255,.82); }
+.hero .eyebrow {
+  color: rgba(255,255,255,.82);
+  font-size: 0.845rem; /* +2 px sobre el .72rem base */
+}
 .hero h1 {
   color: #fff;
   font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -34,6 +37,19 @@
   text-wrap: pretty;
 }
 .hero .ctas { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+
+/* Botones hero + botón Aval: 17 px móvil / 18 px PC, altura estable */
+.hero .btn,
+.offer-card .btn {
+  font-size: 17px;
+  line-height: 1.15;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+@media (min-width: 720px) {
+  .hero .btn,
+  .offer-card .btn { font-size: 18px; }
+}
 .hero .microtrust {
   margin-top: 26px;
   display: flex;
@@ -118,6 +134,9 @@
 .sec-alt  { background: var(--wha-surface-2); }
 .sec-accent { background: var(--peri-050); }
 .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.sec-head .eyebrow,
+.about .eyebrow,
+.offer-copy .eyebrow { font-size: 0.78rem; /* +1 px sobre el .72rem base */ }
 .sec-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin-top: 10px; text-wrap: balance; }
 .sec-head p  { color: var(--wha-muted); font-size: 1.05rem; margin: 14px 0 0; text-wrap: pretty; }
 .sec-head p + p { margin-top: 0; }
@@ -166,9 +185,9 @@
   margin-bottom: 18px;
 }
 .path-ic svg { width: 28px; height: 28px; }
-.path .want { font-size: .82rem; color: var(--wha-muted); font-weight: 600; line-height: 1.4; }
+.path .want { font-size: 0.875rem; color: var(--wha-muted); font-weight: 600; line-height: 1.4; }
 .path h3 { font-size: 1.22rem; margin: 8px 0 0; color: var(--wha-heading); text-wrap: balance; }
-.path .desc { font-size: .9rem; color: var(--wha-muted); margin: 10px 0 0; line-height: 1.55; flex: 1; text-wrap: pretty; }
+.path .desc { font-size: 1rem; color: var(--wha-muted); margin: 10px 0 0; line-height: 1.55; flex: 1; text-wrap: pretty; }
 .path .go { margin-top: 20px; display: inline-flex; align-items: center; gap: 7px; color: var(--wha-primary); font-weight: 700; font-size: .86rem; transition: gap .15s; }
 .path:hover .go { gap: 11px; }
 

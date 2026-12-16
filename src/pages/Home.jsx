@@ -146,7 +146,6 @@ function Aval({ t }) {
     <section className="home-section" id="aval">
       <div className="shell offer">
         <div className="offer-copy">
-          <div className="eyebrow">{t('aval.eyebrow')}</div>
           <h2>{t('aval.title')}</h2>
           <p className="offer-lead">{t('aval.lead')}</p>
           <div className="benefits">
