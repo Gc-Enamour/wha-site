@@ -1,4 +1,4 @@
-// wha-nav.js v1.11
+// wha-nav.js v1.12
 (function () {
   'use strict';
 
@@ -127,7 +127,7 @@
     .wha-ftr-socials a:hover { color: #fff; }
     .wha-ftr-bot { padding-top: 22px; font-size: .78rem; color: rgba(255,255,255,.72); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; }
     .wha-ftr-bot a { color: rgba(255,255,255,.86); text-decoration: underline; text-underline-offset: 2px; }
-    .wha-ftr-aviso { margin-top: 20px; padding-top: 18px; font-size: .74rem; color: rgba(255,255,255,.45); line-height: 1.6; }
+    .wha-ftr-aviso { margin-top: 20px; padding-top: 18px; font-size: .74rem; color: rgba(255,255,255,.6); line-height: 1.6; }
     .wha-ftr-aviso p { margin: 0; }
     .wha-ftr-aviso p + p { margin-top: .7em; }
     .wha-ftr-aviso-title { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .68rem; margin-bottom: 6px; color: rgba(255,255,255,.55); }
