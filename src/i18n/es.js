@@ -40,7 +40,7 @@ const es = {
   "dir.lead.2":     "Así se ve un perfil verificado.",
   "dir.cta":        "Explorar el directorio completo",
   "dir.cta.aparecer": "¿Eres terapeuta? Aparece aquí →",
-  "dir.badge.aval": "Aval activo",
+  "dir.badge.aval": "Aval WHA activo",
 
   "aval.eyebrow":      "Directorio internacional WHA",
   "aval.title":        "Aparece en el Directorio Internacional WHA",

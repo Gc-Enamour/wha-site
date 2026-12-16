@@ -33,7 +33,6 @@ function Hero({ t }) {
             <a href={t('link.aval')} target="_blank" rel="noopener noreferrer" className="btn btn-hero-aval"><Shield size={17} /> {t('hero.cta.primary')}</a>
             <a href={t('link.directorio')} target="_blank" rel="noopener noreferrer" className="btn btn-hero-ghost"><Search size={17} /> {t('hero.cta.secondary')}</a>
           </div>
-          <div className="microtrust"><Shield size={18} /> {t('hero.trust')}</div>
         </div>
       </div>
     </section>
@@ -85,15 +84,51 @@ function Paths({ t }) {
 
 /* ── Directorio (muestra) ──────────────────────────────── */
 const SAMPLE_PROFILES = [
-  { name: 'Silvia Casal',          type: 'Terapeuta avalado', track: 'WHA-N5',  modality: 'Presencial y Online', bio: 'Fundadora de Paloma Aromas y Bienestar para el Alma. Profesora universitaria y terapeuta holística con amplia trayectoria.', centro: false, img: '/terapeutas/silvia-casal.webp' },
-  { name: 'Ana María Rojas Acuña', type: 'Terapeuta avalado', track: 'WHA-N5',  modality: 'Presencial y Online', bio: 'Hola, soy Ana María, soy de Bogotá, Colombia. Si estás aquí, creo que nuestro encuentro no es casualidad.',                   centro: false, img: '/terapeutas/ana-maria-rojas-acuna.webp' },
-  { name: 'Romina Pereyra',        type: 'Terapeuta avalado', track: 'WHA-N5',  modality: 'Presencial y Online', bio: 'Soy Romina Pereyra. Terapeuta Holística. Canalizadora profesional. Creadora de K…',                                          centro: false, img: '/terapeutas/romina-pereyra.webp' },
-  { name: 'Centro Armonía Interior', type: 'Maestro / Centro', track: 'WHA-N20', modality: 'Online',            bio: 'Espacio de formación y sanación en meditación, Reiki y cristales. Más de una década formando terapeutas.',                 centro: true,  img: '/terapeutas/centro-armonia-interior.webp' },
+  {
+    name: 'Silvia Casal',
+    type: 'Terapeuta avalado',
+    track: 'WHA-N5',
+    modality: 'Presencial y Online',
+    bio: 'Fundadora de Paloma Aromas y Bienestar para el Alma. Profesora universitaria y terapeuta holística con amplia trayectoria.',
+    centro: false,
+    img: '/terapeutas/silvia-casal.webp',
+    url: 'https://directorio.worldholisticalliance.org/perfil/silvia-casal',
+  },
+  {
+    name: 'Ana Maria Rojas Acuña',
+    type: 'Terapeuta avalado',
+    track: 'WHA-N5',
+    modality: 'Presencial y Online',
+    bio: 'Hola, soy Ana María, soy de Bogotá, Colombia. Si estás aquí, creo que nuestro encuentro ya estaba pactado.',
+    centro: false,
+    img: '/terapeutas/ana-maria-rojas-acuna.webp',
+    url: 'https://directorio.worldholisticalliance.org/perfil/ana-maria-rojas-acuna',
+  },
+  {
+    name: 'Romina Pereyra',
+    type: 'Terapeuta avalado',
+    track: null,
+    modality: 'Presencial y Online',
+    bio: 'Soy Romina Pereyra. Terapeuta holística y canalizadora profesional. Creadora de Kalim Técnicas del Alma.',
+    centro: false,
+    img: '/terapeutas/romina-pereyra.webp',
+    url: 'https://directorio.worldholisticalliance.org/perfil/romina-pereyra',
+  },
+  {
+    name: 'Centro Raíces del Alma',
+    type: 'Maestro / Centro avalado',
+    track: 'WHA-N5',
+    modality: 'Presencial y Online',
+    bio: 'Terapeutas con formación acreditada (mínimo 500 horas) en medicina tradicional china, ayurveda y terapias energéticas.',
+    centro: true,
+    img: 'https://worldholisticalliance.org/wp-content/uploads/2026/07/ChatGPT-Image-8-jul-2026-10_13_08-a.m.jpg',
+    url: 'https://directorio.worldholisticalliance.org/perfil/centro-raices-del-alma',
+  },
 ];
 
 function SampleCard({ p, t }) {
   return (
-    <article className="mini-card">
+    <a href={p.url} className="mini-card" aria-label={`Ver perfil de ${p.name}`}>
       <div className="mini-body">
         <div className={'mini-av' + (p.centro ? ' sq' : '')}>
           <img src={p.img} alt={p.name} loading="lazy" />
@@ -104,12 +139,12 @@ function SampleCard({ p, t }) {
           <div className="mini-badges">
             <span className="mini-bdg b-tipo"><Sparkle size={12} /> {p.type}</span>
             <span className="mini-bdg b-aval"><Shield size={12} /> {t('dir.badge.aval')}</span>
-            <span className="mini-bdg b-track"><Layers size={12} /> {p.track}</span>
+            {p.track && <span className="mini-bdg b-track"><Layers size={12} /> {p.track}</span>}
             <span className="mini-bdg b-mod"><Layers size={12} /> {p.modality}</span>
           </div>
         </div>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -120,8 +155,11 @@ function Directory({ t }) {
         <div className="sec-head">
           <div className="eyebrow">{t('dir.eyebrow')}</div>
           <h2>{t('dir.title')}</h2>
-          <p>{t('dir.lead.1')}</p>
-          <p>{t('dir.lead.2')}</p>
+          <p className="dir-lead">
+            {t('dir.lead.1')}
+            <br className="dir-lead-break" />
+            {' '}{t('dir.lead.2')}
+          </p>
         </div>
         <div className="mini-grid">
           {SAMPLE_PROFILES.map((p, i) => <SampleCard key={i} p={p} t={t} />)}
